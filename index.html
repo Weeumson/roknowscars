@@ -54,6 +54,24 @@
   .divider { border: none; border-top: 1px solid rgba(255,255,255,0.18); margin: 16px 0 4px; }
   footer { margin-top: 12px; font-size: 13px; color: #C9D4E0; line-height: 1.6; }
   footer .days { color: #FFFFFF; font-weight: 600; }
+  .share { margin-top: 16px; }
+  .share a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #C9D4E0;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .share img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: block;
+  }
   a:focus { outline: none; }
   a:focus-visible {
     outline: 2px solid #E5B758;
@@ -89,6 +107,7 @@
         <li><a class="btn btn-navy" href="https://tinyurl.com/4aseek7a" target="_blank" rel="noopener">Worked with me? Leave a Google review</a></li>
         <li><a class="btn btn-navy" href="https://www.whalingcityford.com" target="_blank" rel="noopener">Visit Whaling City Ford</a></li>
         <li><a class="btn btn-navy" href="mailto:Ro.Murphy@mywhalingcity.com">Email me</a></li>
+        <li><a class="btn btn-navy" href="ro-murphy.vcf" download="ro-murphy.vcf" type="text/vcard">Save my contact</a></li>
       </ul>
     </nav>
 
@@ -96,6 +115,12 @@
     <footer>
       <p class="days">On the lot Mon, Tue, Thu, Fri and Sat</p>
       <p>475 Broad Street, New London, CT 06320</p>
+      <p class="share">
+        <a href="qr.png" download="ro-knows-cars-qr.png" type="image/png">
+          <img src="qr.svg" width="120" height="120" alt="QR code for this page">
+          <span>Share this page</span>
+        </a>
+      </p>
     </footer>
   </main>
 </body>
