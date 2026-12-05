@@ -2,7 +2,7 @@
 
 A one-page link-in-bio site for Ro Murphy, Sales / Vehicle Exchange Coordinator at Whaling City Ford in New London, CT. This is a small favor site for Ro.
 
-Live site: https://weeumson.github.io/roknowscars/
+Live site: https://roknowscars.com/
 
 ## Edit the page
 
@@ -15,17 +15,27 @@ The site is a single `index.html` plus images and a vCard in the repository root
 
 Push to `main` to publish. GitHub Pages serves the root of that branch (or the Pages workflow in `.github/workflows/pages.yml` if Actions is used as the source).
 
+## Analytics
+
+The page uses Weeumson's self-hosted Umami at `https://analytics.weeumson.com/stats`.
+
+- Website ID: `e30a51c6-dba0-4c11-aa4a-837ff9d720cd`
+- Tracker location: `index.html`, before the inline `<style>` block.
+- CTA events: `cta_call`, `cta_text`, `cta_marketplace`, `cta_facebook`, `cta_instagram`, `cta_review`, `cta_dealer`, `cta_email`, `cta_vcard`, and `cta_qr_share`.
+- Session replay is intentionally not loaded. There should be no `/recorder.js` request for this site.
+
+The Umami Website ID is host-agnostic. The Umami website domain field should be `roknowscars.com`; add `www.roknowscars.com` there too if both hostnames serve the page. Keep the same script tag through the DNS cutover.
+
 ## QR code and share previews
 
-`qr.svg` and `qr.png` (1215px, navy `#0A1B2B` on white, 4-module quiet zone, error correction H) encode the live URL. The footer "Share this page" control shows the SVG and downloads the PNG, which is the print-ready file for business cards.
+`qr.svg` and `qr.png` (999px, navy `#0A1B2B` on white, 4-module quiet zone, error correction H) encode the live URL. The footer "Share this page" control shows the SVG and downloads the PNG, which is the print-ready file for business cards. The pixel size is smaller than the GitHub Pages QR because `https://roknowscars.com/` needs fewer modules at the same scale.
 
-If a custom domain is added later, regenerate the QR files and update the Open Graph, Twitter, canonical, and vCard URL values to the new absolute URL. The command used to build the current QR files, with [segno](https://pypi.org/project/segno/) 1.6.6:
+The QR files, Open Graph, Twitter, canonical, and vCard URL values use `https://roknowscars.com/`. The command used to build the current QR files, with [segno](https://pypi.org/project/segno/) 1.6.6:
 
 ```
-python3 -m segno --error H --scale 27 --border 4 --dark '#0A1B2B' --light '#FFFFFF' -o qr.svg https://weeumson.github.io/roknowscars/
-python3 -m segno --error H --scale 27 --border 4 --dark '#0A1B2B' --light '#FFFFFF' -o qr.png https://weeumson.github.io/roknowscars/
+python -c "import segno; qr=segno.make_qr('https://roknowscars.com/', error='H'); qr.save('qr.svg', scale=27, border=4, dark='#0A1B2B', light='#FFFFFF'); qr.save('qr.png', scale=27, border=4, dark='#0A1B2B', light='#FFFFFF')"
 ```
 
 ## Custom domain
 
-A custom domain can be added later. Put a `CNAME` file in the repository root with the domain on one line, with no `https://`, then point the domain's DNS at GitHub Pages. DNS via IONOS comes later. After the domain is live, regenerate the QR files and share URLs as described above.
+The custom domain is `roknowscars.com`. GitHub Pages reads the repository-root `CNAME` file, which should contain only `roknowscars.com` with no `https://`. Point the domain's DNS at GitHub Pages in IONOS.
